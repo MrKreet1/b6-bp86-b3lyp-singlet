@@ -6,6 +6,7 @@
 - `index.html` дает визуальную главную страницу для GitHub Pages или локального просмотра.
 - `report_b6.md` содержит подробный академический отчет.
 - `TOP_GEOMETRIES.md` содержит отдельную сводку по лучшим геометриям.
+- `TOP_UNIQUE_GEOMETRIES.md` содержит top уникальных screening-представителей для следующего refinement.
 - `assets/` содержит SVG-графики, карточки геометрий и компактную таблицу top-структур.
 - `.gitignore` исключает тяжелые ORCA-директории и временные файлы.
 - `.gitattributes` нормализует окончания строк и помечает тяжелые расчетные выводы как generated/binary.
@@ -22,8 +23,12 @@
 - `index.html`;
 - `report_b6.md`;
 - `TOP_GEOMETRIES.md`;
+- `TOP_UNIQUE_GEOMETRIES.md`;
 - `assets/`;
 - `results_b6.csv`;
+- `results_b6_unique.csv`;
+- `results_b6_unique_members.csv`;
+- `all_b6_unique.xyz`;
 - `results_b6_refined.csv`;
 - `best_b6.xyz`;
 - `best_b6_refined.xyz`;

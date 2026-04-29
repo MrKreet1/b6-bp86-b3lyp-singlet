@@ -37,6 +37,24 @@
 
 Подробнее по геометриям: [TOP_GEOMETRIES.md](TOP_GEOMETRIES.md).
 
+## Top уникальных геометрий для следующего refinement
+
+Чтобы не уточнять дубликаты из первых строк `results_b6.csv`, добавлен отбор уникальных представителей по RMSD отсортированных B-B расстояний. Порог: `0.05 A`. Получилось 10 уникальных screening-кластеров; первая структура объединяет 21 близкий кандидат из низкоэнергетической группы.
+
+<p align="center">
+  <img src="assets/geometries/top_unique_geometries.svg" alt="Top unique B6 screening geometries" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/plots/unique_screening_energy.svg" alt="Top unique screening energy ranking" width="100%">
+</p>
+
+Таблица: [results_b6_unique.csv](results_b6_unique.csv).
+
+Состав кластеров: [results_b6_unique_members.csv](results_b6_unique_members.csv).
+
+Подробная страница: [TOP_UNIQUE_GEOMETRIES.md](TOP_UNIQUE_GEOMETRIES.md).
+
 ## Графики
 
 ### Уточнение top-5
@@ -82,13 +100,16 @@ B3LYP def2-TZVP def2/J RIJCOSX TightOpt Freq VeryTightSCF DefGrid3 D3BJ
 | `index.html` | красивая главная страница проекта |
 | `report_b6.md` | академический отчет |
 | `TOP_GEOMETRIES.md` | сводка по лучшим геометриям |
+| `TOP_UNIQUE_GEOMETRIES.md` | top уникальных screening-геометрий |
 | `assets/plots/` | SVG-графики |
 | `assets/geometries/` | SVG-визуализации геометрий |
 | `assets/data/top_geometries.csv` | компактная таблица top-геометрий |
 | `configs/` | стартовые XYZ-геометрии |
 | `results_b6.csv` | таблица первичного скрининга |
+| `results_b6_unique.csv` | top уникальных представителей скрининга |
 | `results_b6_refined.csv` | таблица уточненных расчетов |
 | `best_b6_refined.xyz` | лучшая геометрия после уточнения |
+| `select_unique_geometries.py` | отбор уникальных геометрий и подготовка refinement inputs |
 | `build_visuals.py` | генератор SVG-графиков |
 
 Raw-директории ORCA `jobs/` и `jobs_refined/` исключены из Git через `.gitignore`, потому что содержат тяжелые производные файлы. Для публикации полного raw-набора лучше использовать GitHub Releases, Git LFS или Zenodo.
@@ -104,6 +125,7 @@ python analyze_screening.py --jobs-dir jobs --out-csv results_b6.csv --out-combi
 python refine_top.py --jobs-dir jobs --refined-dir jobs_refined --top 5
 ./run_batch.sh jobs_refined
 python analyze_results.py --jobs-dir jobs_refined --out-csv results_b6_refined.csv --out-combined all_b6_refined.xyz --out-best best_b6_refined.xyz
+python select_unique_geometries.py --threshold 0.05 --top 10
 python build_visuals.py
 ```
 

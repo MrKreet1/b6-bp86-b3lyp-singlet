@@ -277,6 +277,19 @@
   <section>
     <div class="wrap">
       <div class="section-head">
+        <h2>Unique candidates</h2>
+        <p>Для следующего refinement теперь выбран top уникальных screening-геометрий, а не первые строки таблицы. Кластеризация выполнена по RMSD отсортированных B-B расстояний с порогом 0.05 A.</p>
+      </div>
+      <div class="panel">
+        <img src="assets/geometries/top_unique_geometries.svg" alt="Top unique B6 screening geometries">
+      </div>
+      <div class="note">Новый набор `jobs_refined_unique/` содержит 10 подготовленных B3LYP/def2-TZVP/Freq input-файлов: по одному представителю на уникальный screening-кластер.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
         <h2>Energy ranking</h2>
         <p>Электронная энергия ранжирует лучший минимум как `rank02_trig_bipyr_plus1_nn1.65_pert1`; свободная энергия Гиббса минимальна для `rank01_random8_nn1.65`.</p>
       </div>
@@ -314,6 +327,7 @@
         <div class="panel"><img src="assets/plots/refined_energy.svg" alt="Refined electronic energy ranking"></div>
         <div class="panel"><img src="assets/plots/refined_gibbs.svg" alt="Refined Gibbs free energy ranking"></div>
       </div>
+      <div class="panel" style="margin-top: 18px;"><img src="assets/plots/unique_screening_energy.svg" alt="Top unique screening energy ranking"></div>
     </div>
   </section>
 

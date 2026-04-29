@@ -336,12 +336,63 @@ def geometry_cards(structures: list[dict[str, object]], refined_rows: list[dict[
     write(path, "".join(out))
 
 
+def unique_geometry_cards(structures: list[dict[str, object]], unique_rows: list[dict[str, str]], path: Path) -> None:
+    row_by_name = {r["name"]: r for r in unique_rows}
+    width, height = 1260, 690
+    card_w, card_h = 232, 292
+    gap_x, gap_y = 18, 26
+    start_x, start_y = 28, 42
+    out = [svg_header(width, height)]
+    out.append('<rect width="100%" height="100%" rx="8" fill="#f8fafc"/>')
+    out.append('<text x="32" y="30" font-size="20" font-weight="700" fill="#0f172a">Top unique B6 screening geometries</text>')
+    for i, structure in enumerate(structures[:10]):
+        col = i % 5
+        row_idx = i // 5
+        x = start_x + col * (card_w + gap_x)
+        y = start_y + row_idx * (card_h + gap_y)
+        name = str(structure["name"])
+        atoms = structure["atoms"]  # type: ignore[assignment]
+        row = row_by_name.get(name, {})
+        fam = row.get("family", family_of(name))
+        color = FAMILY_COLORS.get(fam, FAMILY_COLORS["other"])
+        out.append(f'<rect x="{x}" y="{y}" width="{card_w}" height="{card_h}" rx="8" fill="#ffffff" stroke="#dbe4ee"/>')
+        out.append(f'<rect x="{x}" y="{y}" width="{card_w}" height="6" rx="3" fill="{color}"/>')
+        out.append(f'<text x="{x+16}" y="{y+32}" font-size="17" font-weight="700" fill="#0f172a">#{structure["rank"]}</text>')
+        out.append(f'<text x="{x+48}" y="{y+32}" font-size="12" fill="#475569">{escape(fam)}</text>')
+        out.append(f'<text x="{x+16}" y="{y+54}" font-size="11" fill="#334155">{escape(name[:34])}</text>')
+        box_x, box_y, box = x + 18, y + 70, card_w - 36
+        projected = project_atoms(atoms, box_x, box_y, box)  # type: ignore[arg-type]
+        out.append(f'<rect x="{box_x}" y="{box_y}" width="{box}" height="{box}" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>')
+        for a_idx in range(len(atoms)):  # type: ignore[arg-type]
+            for b_idx in range(a_idx + 1, len(atoms)):  # type: ignore[arg-type]
+                if distance(atoms[a_idx], atoms[b_idx]) <= 1.82:  # type: ignore[index]
+                    pa, pb = projected[a_idx], projected[b_idx]
+                    out.append(
+                        f'<line x1="{pa["sx"]:.1f}" y1="{pa["sy"]:.1f}" x2="{pb["sx"]:.1f}" y2="{pb["sy"]:.1f}" '
+                        f'stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>'
+                    )
+        z_vals = [p["z"] for p in projected]
+        z_min, z_max = min(z_vals), max(z_vals)
+        z_span = max(z_max - z_min, 1e-6)
+        for p in sorted(projected, key=lambda item: item["z"]):
+            depth = (p["z"] - z_min) / z_span
+            r = 10 + 3 * depth
+            out.append(f'<circle cx="{p["sx"]:.1f}" cy="{p["sy"]:.1f}" r="{r:.1f}" fill="#fbbf24" stroke="#92400e" stroke-width="2"/>')
+            out.append(f'<circle cx="{p["sx"]-3:.1f}" cy="{p["sy"]-3:.1f}" r="{max(r*0.25, 2):.1f}" fill="#fde68a" opacity="0.9"/>')
+        d_e = row.get("dE_kcal", "")
+        members = row.get("members", "")
+        out.append(f'<text x="{x+16}" y="{y+card_h-42}" font-size="12" fill="#475569">Delta E: {escape(d_e)} kcal/mol</text>')
+        out.append(f'<text x="{x+16}" y="{y+card_h-22}" font-size="12" fill="#475569">cluster members: {escape(members)}</text>')
+    out.append("</svg>\n")
+    write(path, "".join(out))
+
+
 def write_top_data(refined_rows: list[dict[str, str]]) -> None:
     path = DATA / "top_geometries.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
         fields = ["rank", "name", "family", "E_hartree", "dE_kcal", "G_hartree", "dG_kcal", "lowest_freq_cm", "n_imag"]
-        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in refined_rows:
             writer.writerow(
@@ -385,6 +436,21 @@ def main() -> None:
     family_distribution(screening_ok, PLOTS / "screening_families.svg")
     geometry_cards(structures, refined, GEOMETRIES / "top_geometries.svg")
     write_top_data(refined)
+
+    unique_csv = ROOT / "results_b6_unique.csv"
+    unique_xyz = ROOT / "all_b6_unique.xyz"
+    if unique_csv.is_file() and unique_xyz.is_file():
+        unique_rows = read_csv(unique_csv)
+        unique_structures = parse_xyz(unique_xyz)
+        bar_chart(
+            unique_rows,
+            "dE_kcal",
+            "Top unique screening geometries",
+            "Representatives selected by sorted B-B distance-vector RMSD <= 0.05 A.",
+            PLOTS / "unique_screening_energy.svg",
+            max_hint=130.0,
+        )
+        unique_geometry_cards(unique_structures, unique_rows, GEOMETRIES / "top_unique_geometries.svg")
 
 
 if __name__ == "__main__":
