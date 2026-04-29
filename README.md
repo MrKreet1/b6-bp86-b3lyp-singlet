@@ -1,123 +1,110 @@
 # B6 DFT Screening and Refinement
 
-This repository contains scripts and compact results for a DFT search of low-energy neutral singlet B6 cluster structures.
+Расчетный поиск низкоэнергетических геометрий нейтрального синглетного кластера B6: широкий скрининг 108 стартовых структур, уточнение top-5 на B3LYP/def2-TZVP и проверка частотами.
 
-The workflow has two stages:
+<p align="center">
+  <img src="assets/geometries/top_geometries.svg" alt="Top refined B6 geometries" width="100%">
+</p>
 
-1. Broad geometry screening of 108 starting configurations at `BP86/def2-SVP`.
-2. Refinement of the five best screening candidates at `B3LYP/def2-TZVP` with harmonic frequency analysis.
+## Ключевой результат
 
-Full academic discussion is available in [report_b6.md](report_b6.md).
+| Показатель | Значение |
+|---|---:|
+| Стартовых геометрий | 108 |
+| Успешных скрининговых оптимизаций | 105 |
+| Уточненных top-кандидатов | 5 |
+| Истинных минимумов в top-5 | 5 |
+| Лучшая структура по E | `rank02_trig_bipyr_plus1_nn1.65_pert1` |
+| E лучшего минимума | `-148.744821580568 Hartree` |
+| Минимальная положительная частота | `344.74 cm^-1` |
+| Мнимые частоты | `0` |
 
-## Key Result
+Полный академический отчет: [report_b6.md](report_b6.md).
 
-The lowest refined electronic energy was obtained for:
+Визуальная HTML-страница для GitHub Pages или локального просмотра: [index.html](index.html).
 
-```text
-rank02_trig_bipyr_plus1_nn1.65_pert1
-E = -148.744821580568 Hartree
-lowest positive frequency = 344.74 cm^-1
-n_imag = 0
-```
+## Top-5 лучших геометрий
 
-All five refined top candidates are true minima at the selected level of theory.
+Имена структур отражают стартовую геометрию, из которой пришла оптимизация. После уточнения энергии top-5 практически совпадают, поэтому эти структуры лучше трактовать как один минимум или перестановочно близкие представления одного минимума.
 
-## Repository Contents
+| Ранг | Структура | Семейство старта | E, Hartree | Delta E, kcal/mol | G, Hartree | Delta G, kcal/mol | nu min, cm^-1 |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 1 | `rank02_trig_bipyr_plus1_nn1.65_pert1` | `trig_bipyr_plus1` | -148.744821580568 | 0.000000 | -148.74782686 | 0.953394 | 344.74 |
+| 2 | `rank04_pent_pyramid_nn1.75` | `pent_pyramid` | -148.744821243065 | 0.000212 | -148.74782666 | 0.953519 | 344.75 |
+| 3 | `rank01_random8_nn1.65` | `random` | -148.744821072599 | 0.000319 | -148.74934619 | 0.000000 | 344.70 |
+| 4 | `rank05_pent_pyramid_nn2.20` | `pent_pyramid` | -148.744821014137 | 0.000355 | -148.74782651 | 0.953614 | 344.75 |
+| 5 | `rank03_trig_bipyr_plus1_nn1.80_pert1` | `trig_bipyr_plus1` | -148.744820905870 | 0.000423 | -148.74782626 | 0.953770 | 344.73 |
 
-| Path | Description |
-|---|---|
-| `report_b6.md` | detailed academic report in Russian |
-| `generate_configs.py` | generates 108 starting B6 geometries |
-| `make_inputs.py` | creates ORCA inputs for screening |
-| `run_batch.sh` | runs ORCA jobs sequentially |
-| `analyze_screening.py` | parses screening jobs without frequency requirement |
-| `refine_top.py` | prepares top-N structures for refinement |
-| `analyze_results.py` | parses refined jobs and classifies frequencies |
-| `configs/` | starting XYZ geometries |
-| `results_b6.csv` | screening energy table |
-| `results_b6_refined.csv` | refined energy and frequency table |
-| `best_b6_refined.xyz` | best refined structure by electronic energy |
-| `all_b6_refined.xyz` | all refined minima in one XYZ file |
-| `GITHUB_IMPORT.md` | practical GitHub import notes |
+Подробнее по геометриям: [TOP_GEOMETRIES.md](TOP_GEOMETRIES.md).
 
-The raw ORCA working directories `jobs/` and `jobs_refined/` are ignored by default because they contain large generated files. Keep them locally or archive them via GitHub Releases, Git LFS, Zenodo, or another data repository if full raw-data preservation is required.
+## Графики
 
-## Methods
+### Уточнение top-5
 
-Screening level:
+<p align="center">
+  <img src="assets/plots/refined_energy.svg" alt="Refined electronic energy ranking" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/plots/refined_gibbs.svg" alt="Refined Gibbs energy ranking" width="100%">
+</p>
+
+### Первичный скрининг
+
+<p align="center">
+  <img src="assets/plots/screening_landscape.svg" alt="Screening energy landscape" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/plots/screening_families.svg" alt="Geometry family distribution in screening top 40" width="80%">
+</p>
+
+## Методика
+
+Первичный скрининг:
 
 ```text
 BP86 def2-SVP def2/J RI Opt TightSCF DefGrid2 D3BJ
 ```
 
-Refinement level:
+Уточнение top-5:
 
 ```text
 B3LYP def2-TZVP def2/J RIJCOSX TightOpt Freq VeryTightSCF DefGrid3 D3BJ
 ```
 
-All calculations in the current dataset use charge `0` and multiplicity `1`.
+Все расчеты в текущем наборе данных выполнены для заряда `0` и мультиплетности `1`.
 
-## Requirements
+## Структура репозитория
 
-- Python 3.10 or newer
-- `numpy`
-- ORCA available in `PATH`
-- Bash-compatible shell for `run_batch.sh`
+| Путь | Назначение |
+|---|---|
+| `index.html` | красивая главная страница проекта |
+| `report_b6.md` | академический отчет |
+| `TOP_GEOMETRIES.md` | сводка по лучшим геометриям |
+| `assets/plots/` | SVG-графики |
+| `assets/geometries/` | SVG-визуализации геометрий |
+| `assets/data/top_geometries.csv` | компактная таблица top-геометрий |
+| `configs/` | стартовые XYZ-геометрии |
+| `results_b6.csv` | таблица первичного скрининга |
+| `results_b6_refined.csv` | таблица уточненных расчетов |
+| `best_b6_refined.xyz` | лучшая геометрия после уточнения |
+| `build_visuals.py` | генератор SVG-графиков |
 
-Install the Python dependency:
+Raw-директории ORCA `jobs/` и `jobs_refined/` исключены из Git через `.gitignore`, потому что содержат тяжелые производные файлы. Для публикации полного raw-набора лучше использовать GitHub Releases, Git LFS или Zenodo.
+
+## Быстрое воспроизведение
 
 ```bash
 pip install -r requirements.txt
-```
-
-## Reproduce the Workflow
-
-Generate starting geometries:
-
-```bash
 python generate_configs.py
-```
-
-Create screening inputs:
-
-```bash
 python make_inputs.py
-```
-
-Run screening jobs:
-
-```bash
 ./run_batch.sh jobs
-```
-
-Analyze screening:
-
-```bash
 python analyze_screening.py --jobs-dir jobs --out-csv results_b6.csv --out-combined all_b6.xyz --out-best best_b6.xyz
-```
-
-Prepare the five best structures for refinement:
-
-```bash
 python refine_top.py --jobs-dir jobs --refined-dir jobs_refined --top 5
-```
-
-Run refinement jobs:
-
-```bash
 ./run_batch.sh jobs_refined
-```
-
-Analyze refined calculations:
-
-```bash
 python analyze_results.py --jobs-dir jobs_refined --out-csv results_b6_refined.csv --out-combined all_b6_refined.xyz --out-best best_b6_refined.xyz
+python build_visuals.py
 ```
 
-## Notes
-
-- `results_b6.csv` reports optimized screening structures, but screening jobs do not include frequency calculations.
-- `results_b6_refined.csv` is the frequency-verified table. In the current dataset all refined candidates are `MIN` with `n_imag = 0`.
-- The labels of refined structures reflect their starting geometry names. Near-identical refined energies indicate convergence to the same or practically equivalent minimum.
-
+Требуется ORCA в `PATH`; Python-зависимость для генерации стартовых геометрий указана в [requirements.txt](requirements.txt).

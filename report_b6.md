@@ -10,6 +10,24 @@
 
 B6, кластер бора, DFT, ORCA, B3LYP, BP86, def2-SVP, def2-TZVP, D3BJ, оптимизация геометрии, колебательный анализ, глобальный минимум.
 
+## Визуальная сводка
+
+Top-5 уточненных геометрий:
+
+<p align="center">
+  <img src="assets/geometries/top_geometries.svg" alt="Top refined B6 geometries" width="100%">
+</p>
+
+Графики ранжирования по электронной энергии и свободной энергии Гиббса:
+
+<p align="center">
+  <img src="assets/plots/refined_energy.svg" alt="Refined electronic-energy ranking" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/plots/refined_gibbs.svg" alt="Refined Gibbs free-energy ranking" width="100%">
+</p>
+
 ## 1. Цель и постановка задачи
 
 Цель работы - определить наиболее устойчивые геометрии нейтрального синглетного кластера B6 на основании серии DFT-расчетов и проверить, являются ли найденные кандидаты истинными минимумами поверхности потенциальной энергии.
@@ -338,4 +356,3 @@ python analyze_results.py --jobs-dir jobs_refined --out-csv results_b6_refined.c
 | `all_b6_refined.xyz` | да | все уточненные минимумы |
 | `jobs/`, `jobs_refined/` | нет | тяжелые raw ORCA-артефакты |
 | `*.gbw`, `*.densities`, `*.tmp` | нет | бинарные и временные файлы |
-

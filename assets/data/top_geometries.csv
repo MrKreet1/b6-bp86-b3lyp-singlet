@@ -1,0 +1,6 @@
+rank,name,family,E_hartree,dE_kcal,G_hartree,dG_kcal,lowest_freq_cm,n_imag
+1,rank02_trig_bipyr_plus1_nn1.65_pert1,trig_bipyr_plus1,-148.744821580568,0.000000,-148.74782686,0.953394,344.74,0
+2,rank04_pent_pyramid_nn1.75,pent_pyramid,-148.744821243065,0.000212,-148.74782666,0.953519,344.75,0
+3,rank01_random8_nn1.65,random,-148.744821072599,0.000319,-148.74934619,0.000000,344.70,0
+4,rank05_pent_pyramid_nn2.20,pent_pyramid,-148.744821014137,0.000355,-148.74782651,0.953614,344.75,0
+5,rank03_trig_bipyr_plus1_nn1.80_pert1,trig_bipyr_plus1,-148.744820905870,0.000423,-148.74782626,0.953770,344.73,0

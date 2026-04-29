@@ -7,6 +7,8 @@
 *.csv text eol=lf
 *.xyz text eol=lf
 *.txt text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
 
