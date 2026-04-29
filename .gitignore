@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Logs and local run output
+*.log
+batch*.log
+**/_progress.log
+
+# ORCA raw working directories.
+# They are large generated outputs; keep locally or archive separately.
+jobs/
+jobs_refined/
+jobs_*/
+
+# ORCA generated heavy, binary, and temporary files
+*.gbw
+*.hess
+*.densities
+*.densitiesinfo
+*.tmp
+*.bas*
+*.err
+*.engrad
+*.opt
+*.property.txt
+*.bibtex
+*_trj.xyz
+
+# Local backups and incomplete generated products
+*.bak
+*.bak2
+all_minima_b6.xyz
+

@@ -1,2 +1,18 @@
-# Auto detect text files and perform LF normalization
+# Auto-detect text files and normalize line endings.
 * text=auto
+
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.xyz text eol=lf
+*.txt text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+*.gbw binary
+*.hess binary
+*.densities binary
+
+*.out linguist-generated=true
+*.err linguist-generated=true
