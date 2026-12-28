@@ -1,4 +1,12 @@
+<div align="center">
+
 # Синглетный кластер B6: скрининг BP86 и уточнение B3LYP в ORCA
+
+![ORCA](https://img.shields.io/badge/ORCA-1f6feb?style=flat-square) ![BP86/def2-SVP](https://img.shields.io/badge/BP86%2Fdef2--SVP-8250df?style=flat-square) ![B3LYP/def2-TZVP](https://img.shields.io/badge/B3LYP%2Fdef2--TZVP-8250df?style=flat-square) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+
+[Результат](#результат) · [Что в репозитории](#что-в-репозитории) · [Как повторить](#как-повторить) · [Ограничения](#ограничения)
+
+</div>
 
 Поиск низкоэнергетических геометрий нейтрального синглетного кластера B6. 108 стартовых структур оптимизированы на уровне BP86/def2-SVP, пять лучших уточнены на B3LYP/def2-TZVP с расчётом частот. Все пять оказались истинными минимумами, а их энергии после уточнения различаются меньше чем на 0.001 kcal/mol.
 
