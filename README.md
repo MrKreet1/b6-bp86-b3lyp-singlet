@@ -1,33 +1,16 @@
-# B6 DFT Screening and Refinement
+# Синглетный кластер B6: скрининг BP86 и уточнение B3LYP в ORCA
 
-Расчетный поиск низкоэнергетических геометрий нейтрального синглетного кластера B6: широкий скрининг 108 стартовых структур, уточнение top-5 на B3LYP/def2-TZVP и проверка частотами.
+Поиск низкоэнергетических геометрий нейтрального синглетного кластера B6. 108 стартовых структур оптимизированы на уровне BP86/def2-SVP, пять лучших уточнены на B3LYP/def2-TZVP с расчётом частот. Все пять оказались истинными минимумами, а их энергии после уточнения различаются меньше чем на 0.001 kcal/mol.
 
 <p align="center">
-  <img src="assets/geometries/top_geometries.svg" alt="Top refined B6 geometries" width="100%">
+  <img src="assets/geometries/top_geometries.svg" alt="Пять уточнённых геометрий B6" width="100%">
 </p>
 
-## Ключевой результат
+## Результат
 
-| Показатель | Значение |
-|---|---:|
-| Стартовых геометрий | 108 |
-| Успешных скрининговых оптимизаций | 105 |
-| Уточненных top-кандидатов | 5 |
-| Истинных минимумов в top-5 | 5 |
-| Лучшая структура по E | `rank02_trig_bipyr_plus1_nn1.65_pert1` |
-| E лучшего минимума | `-148.744821580568 Hartree` |
-| Минимальная положительная частота | `344.74 cm^-1` |
-| Мнимые частоты | `0` |
+Из 108 скрининговых оптимизаций успешно завершились 105. Лучшая по энергии структура после уточнения: `rank02_trig_bipyr_plus1_nn1.65_pert1`, `E = -148.744821580568 Hartree`, минимальная положительная частота `344.74 cm^-1`, мнимых частот нет.
 
-Полный академический отчет: [report_b6.md](report_b6.md).
-
-Визуальная HTML-страница для GitHub Pages или локального просмотра: [index.html](index.html).
-
-## Top-5 лучших геометрий
-
-Имена структур отражают стартовую геометрию, из которой пришла оптимизация. После уточнения энергии top-5 практически совпадают, поэтому эти структуры лучше трактовать как один минимум или перестановочно близкие представления одного минимума.
-
-| Ранг | Структура | Семейство старта | E, Hartree | Delta E, kcal/mol | G, Hartree | Delta G, kcal/mol | nu min, cm^-1 |
+| Ранг | Структура | Семейство старта | E, Hartree | ΔE, kcal/mol | G, Hartree | ΔG, kcal/mol | Мин. частота, cm^-1 |
 |---:|---|---|---:|---:|---:|---:|---:|
 | 1 | `rank02_trig_bipyr_plus1_nn1.65_pert1` | `trig_bipyr_plus1` | -148.744821580568 | 0.000000 | -148.74782686 | 0.953394 | 344.74 |
 | 2 | `rank04_pent_pyramid_nn1.75` | `pent_pyramid` | -148.744821243065 | 0.000212 | -148.74782666 | 0.953519 | 344.75 |
@@ -35,49 +18,47 @@
 | 4 | `rank05_pent_pyramid_nn2.20` | `pent_pyramid` | -148.744821014137 | 0.000355 | -148.74782651 | 0.953614 | 344.75 |
 | 5 | `rank03_trig_bipyr_plus1_nn1.80_pert1` | `trig_bipyr_plus1` | -148.744820905870 | 0.000423 | -148.74782626 | 0.953770 | 344.73 |
 
-Подробнее по геометриям: [TOP_GEOMETRIES.md](TOP_GEOMETRIES.md).
+Имя структуры указывает на стартовую геометрию, из которой пришла оптимизация. Энергии пяти структур почти совпадают, поэтому их следует считать одним минимумом или близкими представлениями одного минимума, которые отличаются перестановкой атомов.
 
-## Top уникальных геометрий для следующего refinement
-
-Чтобы не уточнять дубликаты из первых строк `results_b6.csv`, добавлен отбор уникальных представителей по RMSD отсортированных B-B расстояний. Порог: `0.05 A`. Получилось 10 уникальных screening-кластеров; первая структура объединяет 21 близкий кандидат из низкоэнергетической группы.
+Подробности: отчёт [report_b6.md](report_b6.md), сводка по геометриям [TOP_GEOMETRIES.md](TOP_GEOMETRIES.md). Те же результаты в виде HTML-страницы: [index.html](index.html).
 
 <p align="center">
-  <img src="assets/geometries/top_unique_geometries.svg" alt="Top unique B6 screening geometries" width="100%">
+  <img src="assets/plots/refined_energy.svg" alt="Уточнённые структуры по электронной энергии" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/plots/unique_screening_energy.svg" alt="Top unique screening energy ranking" width="100%">
+  <img src="assets/plots/refined_gibbs.svg" alt="Уточнённые структуры по энергии Гиббса" width="100%">
 </p>
 
-Таблица: [results_b6_unique.csv](results_b6_unique.csv).
+## Первичный скрининг
 
-Состав кластеров: [results_b6_unique_members.csv](results_b6_unique_members.csv).
-
-Подробная страница: [TOP_UNIQUE_GEOMETRIES.md](TOP_UNIQUE_GEOMETRIES.md).
-
-## Графики
-
-### Уточнение top-5
+Энергии структур после скрининга и распределение стартовых семейств среди 40 лучших:
 
 <p align="center">
-  <img src="assets/plots/refined_energy.svg" alt="Refined electronic energy ranking" width="100%">
+  <img src="assets/plots/screening_landscape.svg" alt="Энергии структур в скрининге" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/plots/refined_gibbs.svg" alt="Refined Gibbs energy ranking" width="100%">
+  <img src="assets/plots/screening_families.svg" alt="Семейства стартовых геометрий среди 40 лучших структур скрининга" width="80%">
 </p>
 
-### Первичный скрининг
+## Уникальные геометрии для следующего уточнения
 
-<p align="center">
-  <img src="assets/plots/screening_landscape.svg" alt="Screening energy landscape" width="100%">
-</p>
+В первых строках `results_b6.csv` много дублей одной и той же структуры. Чтобы не уточнять их повторно, из таблицы скрининга отобраны уникальные представители по RMSD отсортированных расстояний B-B с порогом `0.05 A`. Получилось 10 групп, первая объединяет 21 близкого кандидата из низкоэнергетической области.
 
 <p align="center">
-  <img src="assets/plots/screening_families.svg" alt="Geometry family distribution in screening top 40" width="80%">
+  <img src="assets/geometries/top_unique_geometries.svg" alt="Уникальные геометрии скрининга B6" width="100%">
 </p>
+
+<p align="center">
+  <img src="assets/plots/unique_screening_energy.svg" alt="Энергии уникальных геометрий скрининга" width="100%">
+</p>
+
+Таблица: [results_b6_unique.csv](results_b6_unique.csv). Состав групп: [results_b6_unique_members.csv](results_b6_unique_members.csv). Описание: [TOP_UNIQUE_GEOMETRIES.md](TOP_UNIQUE_GEOMETRIES.md).
 
 ## Методика
+
+Все расчёты выполнены для заряда `0` и мультиплетности `1`.
 
 Первичный скрининг:
 
@@ -85,36 +66,36 @@
 BP86 def2-SVP def2/J RI Opt TightSCF DefGrid2 D3BJ
 ```
 
-Уточнение top-5:
+Уточнение пяти лучших структур:
 
 ```text
 B3LYP def2-TZVP def2/J RIJCOSX TightOpt Freq VeryTightSCF DefGrid3 D3BJ
 ```
 
-Все расчеты в текущем наборе данных выполнены для заряда `0` и мультиплетности `1`.
+## Что в репозитории
 
-## Структура репозитория
-
-| Путь | Назначение |
+| Путь | Что внутри |
 |---|---|
-| `index.html` | красивая главная страница проекта |
-| `report_b6.md` | академический отчет |
-| `TOP_GEOMETRIES.md` | сводка по лучшим геометриям |
-| `TOP_UNIQUE_GEOMETRIES.md` | top уникальных screening-геометрий |
-| `assets/plots/` | SVG-графики |
-| `assets/geometries/` | SVG-визуализации геометрий |
-| `assets/data/top_geometries.csv` | компактная таблица top-геометрий |
-| `configs/` | стартовые XYZ-геометрии |
-| `results_b6.csv` | таблица первичного скрининга |
-| `results_b6_unique.csv` | top уникальных представителей скрининга |
-| `results_b6_refined.csv` | таблица уточненных расчетов |
-| `best_b6_refined.xyz` | лучшая геометрия после уточнения |
-| `select_unique_geometries.py` | отбор уникальных геометрий и подготовка refinement inputs |
-| `build_visuals.py` | генератор SVG-графиков |
+| `report_b6.md` | Отчёт по расчётам |
+| `TOP_GEOMETRIES.md`, `TOP_UNIQUE_GEOMETRIES.md` | Сводки по лучшим и по уникальным геометриям |
+| `index.html` | HTML-страница с результатами |
+| `configs/` | 108 стартовых XYZ-геометрий |
+| `results_b6.csv`, `all_b6.xyz`, `best_b6.xyz` | Таблица, все геометрии и лучшая геометрия первичного скрининга |
+| `results_b6_refined.csv`, `all_b6_refined.xyz`, `best_b6_refined.xyz` | То же для уточнённых расчётов |
+| `results_b6_unique.csv`, `results_b6_unique_members.csv`, `all_b6_unique.xyz` | Уникальные представители скрининга и состав групп |
+| `assets/` | SVG-графики, изображения геометрий, таблица `assets/data/top_geometries.csv` |
+| `generate_configs.py`, `make_inputs.py`, `refine_top.py` | Генерация стартовых геометрий и входных файлов ORCA |
+| `run_batch.sh` | Последовательный запуск расчётов из указанной папки |
+| `analyze_screening.py`, `analyze_results.py` | Разбор результатов скрининга и уточнения |
+| `select_unique_geometries.py` | Отбор уникальных геометрий и подготовка входных файлов для их уточнения |
+| `unwarp_saddles.py` | Смещение структур с мнимой частотой вдоль этой моды и подготовка повторной оптимизации |
+| `build_visuals.py` | Построение SVG-графиков |
 
-Raw-директории ORCA `jobs/` и `jobs_refined/` исключены из Git через `.gitignore`, потому что содержат тяжелые производные файлы. Для публикации полного raw-набора лучше использовать GitHub Releases, Git LFS или Zenodo.
+Рабочие папки ORCA `jobs/` и `jobs_refined/` в репозиторий не входят: они исключены через `.gitignore`, потому что занимают около 300 MB.
 
-## Быстрое воспроизведение
+## Как повторить
+
+Нужны ORCA в `PATH`, Python 3.10 или новее и оболочка bash для `run_batch.sh`. Для генерации стартовых геометрий нужен numpy, он указан в [requirements.txt](requirements.txt).
 
 ```bash
 pip install -r requirements.txt
@@ -129,4 +110,9 @@ python select_unique_geometries.py --threshold 0.05 --top 10
 python build_visuals.py
 ```
 
-Требуется ORCA в `PATH`; Python-зависимость для генерации стартовых геометрий указана в [requirements.txt](requirements.txt).
+`run_batch.sh` пропускает уже завершённые расчёты и ограничивает каждый расчёт двумя часами.
+
+## Ограничения
+
+- Посчитано только синглетное состояние. Чтобы судить об основном спиновом состоянии B6, нужны такие же расчёты для триплета.
+- В скрининге частоты не считались. Частотная проверка сделана только для пяти уточнённых структур.
