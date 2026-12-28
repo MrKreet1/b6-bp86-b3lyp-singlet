@@ -4,7 +4,7 @@
 
 ![ORCA](https://img.shields.io/badge/ORCA-1f6feb?style=flat-square) ![BP86/def2-SVP](https://img.shields.io/badge/BP86%2Fdef2--SVP-8250df?style=flat-square) ![B3LYP/def2-TZVP](https://img.shields.io/badge/B3LYP%2Fdef2--TZVP-8250df?style=flat-square) ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white) ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 
-[Результат](#результат) · [Что в репозитории](#что-в-репозитории) · [Как повторить](#как-повторить) · [Ограничения](#ограничения)
+[Документация](#документация) · [Результат](#результат) · [Что в репозитории](#что-в-репозитории) · [Как повторить](#как-повторить) · [Ограничения](#ограничения)
 
 </div>
 
@@ -13,6 +13,17 @@
 <p align="center">
   <img src="assets/geometries/top_geometries.svg" alt="Пять уточнённых геометрий B6" width="100%">
 </p>
+
+## Документация
+
+| Документ | О чём |
+|---|---|
+| [Методика расчёта](docs/methodology.md) | Уровни теории, стартовые геометрии, статусы расчётов и проверка минимума |
+| [Состав репозитория и формат данных](docs/data-format.md) | Имена структур, колонки таблиц CSV и формат файлов XYZ |
+| [Как повторить расчёт](docs/reproduce.md) | Шаги расчёта по порядку, что создаёт каждый и с чем сверять |
+| [Академический отчет по расчетному исследованию кластера B6](report_b6.md) | Отчёт по расчётам |
+| [Top лучших геометрий B6](TOP_GEOMETRIES.md) | Пять уточнённых геометрий |
+| [Top уникальных геометрий B6](TOP_UNIQUE_GEOMETRIES.md) | Группы одинаковых геометрий скрининга |
 
 ## Результат
 
